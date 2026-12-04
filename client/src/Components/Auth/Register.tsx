@@ -1,4 +1,3 @@
-import React from "react";
 import { Button, Card, Form, Input, notification, Typography } from "antd";
 import { useNavigate } from "react-router-dom";
 import { LockOutlined, MailOutlined, UserOutlined } from "@ant-design/icons";
@@ -7,11 +6,6 @@ import "../../Css/Register.css"; // ✅ Add your stylesheet
 import { useRegister } from "../../Services/RegisterService";
 
 const { Title, Text } = Typography;
-
-const formItemLayout = {
-  labelCol: { xs: { span: 24 }, sm: { span: 8 } },
-  wrapperCol: { xs: { span: 24 }, sm: { span: 16 } },
-};
 
 const Register = () => {
   const [form] = Form.useForm();

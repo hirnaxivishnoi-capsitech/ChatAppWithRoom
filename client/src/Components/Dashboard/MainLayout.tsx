@@ -270,7 +270,8 @@ const SidebarLayout: React.FC = () => {
                   </Title>
                 </Col>
                 <Col>
-                  <CreateNJoinRoom connection={connection} />
+                  <CreateNJoinRoom />
+                  {/* <CreateNJoinRoom connection={connection} /> */}
                 </Col>
               </Row>
 

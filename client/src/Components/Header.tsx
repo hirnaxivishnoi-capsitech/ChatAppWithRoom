@@ -1,13 +1,9 @@
 import { LoginOutlined } from "@ant-design/icons";
-import React from "react";
-import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { token } from "../store/authSlice";
 
 const Header = () => {
   const navigate = useNavigate();
   const pathname = window.location.pathname;
-  const isAuthenticated = useSelector(token) ? true : false;
 
   return (
     <div className="d-flex p-8" style={{ backgroundColor: "#E8F0F8" }}>

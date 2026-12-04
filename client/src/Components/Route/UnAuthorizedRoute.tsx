@@ -1,4 +1,3 @@
-import React from 'react'
 import Login from '../Auth/Login'
 import Register from '../Auth/Register'
 import LandingPage from '../LandingPage'

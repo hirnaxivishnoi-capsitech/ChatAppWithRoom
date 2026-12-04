@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from "react";
+import { useCallback, useState } from "react";
 import { ArrowRightOutlined } from "@ant-design/icons";
 import { Button, Card, Col, Row } from "antd";
 import Footer from "./Footer";

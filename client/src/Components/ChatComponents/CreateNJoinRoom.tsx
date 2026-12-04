@@ -30,20 +30,20 @@ import {
 } from "../../Services/RoomService";
 import { useSelector } from "react-redux";
 import { userData } from "../../store/authSlice";
-import * as signalR from "@microsoft/signalr";
+// import * as signalR from "@microsoft/signalr";
 const { TextArea } = Input;
 const { Text } = Typography;
-interface ChatComponentProps {
-  connection: signalR.HubConnection | null;
-  // selectedRoom: any;
-}
-const CreateNJoinRoom: React.FC<ChatComponentProps> = ({ connection }) => {
+// interface ChatComponentProps {
+//   connection: signalR.HubConnection | null;
+//   // selectedRoom: any;
+// }
+const CreateNJoinRoom: React.FC = () => {
   const [form] = Form.useForm();
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [roomType, setRoomType] = useState<"public" | "private">("public");
   const [isJoinRoom, setIsJoinRoom] = useState<"create" | "join">("create");
-  const [filterRoom, setFilterRoom] = useState<string | undefined>("");
+  // const [filterRoom, setFilterRoom] = useState<string | undefined>("");
   const [selectedJoinRoomId, setSelectedJoinRoomId] = useState<
     string | undefined
   >();
@@ -65,22 +65,22 @@ const CreateNJoinRoom: React.FC<ChatComponentProps> = ({ connection }) => {
 
   const handleSubmit = async (values: any) => {
     setLoading(true);
-    const finalData = {
-      Name: values.roomName,
-      IsPrivate: roomType === "private",
-      Password: values.password || null,
-      Description: values.description || "",
-      CreatedBy: {
-        Id: userInfo.id,
-        Name: userInfo.name,
-      },
-      Members: [
-        {
-          Id: userInfo.id,
-          Name: userInfo.name,
-        },
-      ],
-    };
+    // const finalData = {
+    //   Name: values.roomName,
+    //   IsPrivate: roomType === "private",
+    //   Password: values.password || null,
+    //   Description: values.description || "",
+    //   CreatedBy: {
+    //     Id: userInfo.id,
+    //     Name: userInfo.name,
+    //   },
+    //   Members: [
+    //     {
+    //       Id: userInfo.id,
+    //       Name: userInfo.name,
+    //     },
+    //   ],
+    // };
 
     try {
       if (isJoinRoom === "create") {
@@ -173,7 +173,7 @@ const CreateNJoinRoom: React.FC<ChatComponentProps> = ({ connection }) => {
             ) : (
               <Select
                 showSearch
-                onClick={(e: any) => setFilterRoom(e)}
+                // onClick={(e: any) => setFilterRoom(e)}
                 onChange={(e: any) => {
                   setSelectedJoinRoomId(e);
                   e.target.value === ""

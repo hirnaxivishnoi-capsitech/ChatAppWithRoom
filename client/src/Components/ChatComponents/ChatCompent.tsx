@@ -1,4 +1,4 @@
-import { Avatar, Button, Card, Space, Typography, Upload } from "antd";
+import { Avatar, Button, Card, Typography, Upload } from "antd";
 import React, { useEffect, useState } from "react";
 import * as signalR from "@microsoft/signalr";
 import {
@@ -214,7 +214,7 @@ const ChatCompent: React.FC<ChatComponentProps> = ({
           ? dayjs(prevMsg.createdAt).format("MMMM DD, YYYY")
           : null;
         const showDate = currentDate !== prevDate;
-        const getFormattedDate = (date: any) => {
+        const getFormattedDate = (_: any) => {
           const today = dayjs().startOf("day");
           const messageDate = dayjs(currentDate).startOf("day");
           const diffDays = today.diff(messageDate, "day");
