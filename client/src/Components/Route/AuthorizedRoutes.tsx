@@ -4,8 +4,8 @@ import MainLayout from "../Dashboard/MainLayout";
 const AuthorizedRoutes = () => {
   return (
     <Routes>
-      <Route path="/hivechat" element={<MainLayout />} />
-      <Route path="*" element={<Navigate to="/hivechat" />} />
+      <Route path="/chat" element={<MainLayout />} />
+      <Route path="*" element={<Navigate to="/chat" />} />
     </Routes>
   );
 };
