@@ -17,7 +17,7 @@ const Login = () => {
 
   useEffect(() => {
     if (Id && jwtToken) {
-      navigate("/hivechat/");
+      navigate("/chat/");
     }
   }, []);
 
