@@ -34,3 +34,5 @@ obj/
 .vs/
 bin/
 obj/
+
+appsettings.Development.json
