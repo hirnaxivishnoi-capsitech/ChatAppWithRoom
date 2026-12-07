@@ -1,5 +1,8 @@
-const BASE_URL = import.meta.env.REACT_APP_BASE_URL || "https://localhost:7004/api";
-
+export const API_ORIGIN =
+  import.meta.env.VITE_API_URL || "https://localhost:7004";
+export const HUB_URL =
+  import.meta.env.VITE_HUB_URL || "https://localhost:7004/chatHub";
+const BASE_URL = `${API_ORIGIN}/api`;
 export const endpoints = {
   auth: {
     login: `${BASE_URL}/Auth/login`,

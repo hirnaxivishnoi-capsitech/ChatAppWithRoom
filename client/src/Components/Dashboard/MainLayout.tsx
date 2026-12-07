@@ -30,6 +30,7 @@ import {
 } from "../../Services/RoomService";
 import PreviewRoomModal from "../ChatComponents/PreviewRoomModal";
 import * as signalR from "@microsoft/signalr";
+import { HUB_URL } from "../../ApiUtility/endpoints";
 
 const { Sider, Content, Header } = Layout;
 const { Text, Title } = Typography;
@@ -73,7 +74,7 @@ const SidebarLayout: React.FC = () => {
 
   useEffect(() => {
     const newConnection = new signalR.HubConnectionBuilder()
-      .withUrl("https://localhost:7004/chatHub")
+      .withUrl(HUB_URL)
       .withAutomaticReconnect()
       .build();
 

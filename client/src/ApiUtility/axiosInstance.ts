@@ -1,9 +1,10 @@
 import axios from "axios";
 import { store } from "../store";
 import { clearUserData, setUserData } from "../store/authSlice";
+import { API_ORIGIN } from "./endpoints";
 
 const axiosInstance = axios.create({
-  baseURL: `${import.meta.env.REACT_APP_BASE_URL}`,
+  baseURL: `${API_ORIGIN}/api`,
 });
 
 axiosInstance.interceptors.request.use(
@@ -27,7 +28,7 @@ axiosInstance.interceptors.response.use(
     if (error.response && error.response.status === 401) {
       axios
         .post(
-          "https://localhost:7004/api/Auth/refreshToken",
+           `${API_ORIGIN}/api/Auth/refreshToken`,
           JSON.stringify(store.getState().auth.refreshToken),
           { headers: { "Content-Type": "application/json" } }
         )
