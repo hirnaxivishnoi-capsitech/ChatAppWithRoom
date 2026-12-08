@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { create, getById } from "../ApiUtility/apiServices";
+import { create, getById, remove, update } from "../ApiUtility/apiServices";
 import { endpoints } from "../ApiUtility/endpoints";
 import dayjs from "dayjs";
 // import { queryClient } from "../main";
@@ -41,3 +41,23 @@ export const useGetMessagesByRoomId = (roomId: any) => {
     enabled: true,
   });
 };
+
+ export const useDeleteMessage = () => {
+  return useMutation({
+    mutationFn: (messageId: string) => remove(endpoints.message.deleteMessage, messageId),
+    onSuccess: (res) => {
+      alert(res?.message || "Message deleted successfully.");
+    },
+    onError: (error: any) => {
+      console.error("Message deletion failed:", error);
+      alert("Message deletion failed. Please try again.");
+    },
+  });
+};
+
+export const useEditMessage = () =>
+  useMutation({
+    mutationFn: async ({ id, content }: { id: string; content: any }) =>
+      (await update(endpoints.message.editMessage, id, { content })),
+    onError: (err: any) => alert(err.message || "Failed to edit message"),
+  });

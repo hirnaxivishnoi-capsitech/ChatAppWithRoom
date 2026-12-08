@@ -34,7 +34,7 @@ namespace ChatAppWithRoomApi.Services
 
         public async Task<List<Message>> GetMessagesByRoomIdAsync(string roomId)
         {
-           var message =  await _messageCollection.Find(x => x.RoomId.Id == roomId).SortBy(m => m.CreatedAt).ToListAsync();
+           var message =  await _messageCollection.Find(x => x.RoomId.Id == roomId && x.IsDeleted == false).SortBy(m => m.CreatedAt).ToListAsync();
 
             return message;
 
@@ -47,7 +47,23 @@ namespace ChatAppWithRoomApi.Services
             return result.ModifiedCount > 0;
         }
 
-      
+        public async Task<Message> GetMessageByIdAsync(string messageId)
+        {
+            var message = await _messageCollection.Find(x => x.Id == messageId).FirstOrDefaultAsync();
+
+            return message;
+
+        }
+        public async Task<bool> EditMessageAsync(string messageId, string content, DateTime editedAt)
+        {
+            var update = Builders<Message>.Update
+                .Set(m => m.Content, content)
+                .Set(m => m.IsEdited, true)
+                .Set(m => m.EditedAt, editedAt);
+
+            var result = await _messageCollection.UpdateOneAsync(m => m.Id == messageId, update);
+            return result.MatchedCount > 0;
+        }
 
     }
 }
