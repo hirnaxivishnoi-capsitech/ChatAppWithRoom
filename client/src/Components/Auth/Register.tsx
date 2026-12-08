@@ -50,7 +50,7 @@ const Register = () => {
   };
 
   return (
-    <>
+    <div style={{ minHeight: "100vh", backgroundColor: "#fff" }}>
       {contextHolder}
       <Header />
       <div   className="d-flex"
@@ -93,6 +93,7 @@ const Register = () => {
                 style={{ marginTop: 30 }}
                 autoComplete="off"
                 onFinish={onFinish}
+                disabled={registerMutate.isPending}
                 // onFinishFailed={onFinishFailed}
               >
                     <Form.Item
@@ -185,13 +186,14 @@ const Register = () => {
                     htmlType="submit"
                     size="large"
                     block
+                    loading={registerMutate.isPending}
                     className="btn btn-dark mx-4"
                     // style={{
                     //   backgroundColor: "#2D1A5B",
                     //   borderColor: "#2D1A5B",
                     // }}
                   >
-                    Register
+                    {registerMutate.isPending ? "Registering..." : "Register"}
                   </Button>
                 </Form.Item>
                 <Text type="secondary">
@@ -231,7 +233,7 @@ const Register = () => {
           </div>
         </Card>
       </div>
-    </>
+    </div>
   );
 };
 

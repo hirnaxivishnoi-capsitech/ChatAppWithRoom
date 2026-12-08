@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { LockOutlined, MailOutlined } from "@ant-design/icons";
 import Header from "../Header";
 import { useLogin } from "../../Services/loginService";
-import { ProForm, ProFormText } from "@ant-design/pro-components";
+// import { ProForm, ProFormText } from "@ant-design/pro-components";
 const { Title, Text } = Typography;
 
 const Login = () => {
@@ -42,7 +42,7 @@ const Login = () => {
   };
 
   return (
-    <>
+    <div style={{ minHeight: "100vh", backgroundColor: "#fff" }}>
       {contextHolder}
       <Header />
       <div
@@ -69,13 +69,14 @@ const Login = () => {
                 Login to your HiveChat account
               </Text>
 
-              {/* <Form
+              <Form
                 form={form}
                 layout="vertical"
                 style={{ marginTop: 30 }}
                 autoComplete="off"
                 // onFinishFailed={onFinishFailed}
                 onFinish={onFinish}
+                disabled={loginMutate.isPending}
               >
                 <Form.Item
                   label="Email"
@@ -112,12 +113,13 @@ const Login = () => {
                     size="large"
                     block
                     className="btn btn-dark mx-4"
+                    loading={loginMutate.isPending}
                     // style={{
                     //   backgroundColor: "#2D1A5B",
                     //   borderColor: "#2D1A5B",
                     // }}
                   >
-                    Login
+                   {loginMutate.isPending ? "Logging in..." : "Login"}
                   </Button>
                 </Form.Item>
 
@@ -134,8 +136,8 @@ const Login = () => {
                     Create an account
                   </span>
                 </Text>
-              </Form> */}
-              <ProForm
+              </Form>
+              {/* <ProForm
               style={{ marginTop: 20 }}
               form={form}
                 submitter={{
@@ -177,20 +179,7 @@ const Login = () => {
                   ]}
                 />
                 
-              </ProForm>
-              <Text type="secondary" style={{ display: "block", marginTop: 14 }}>
-                  New to HiveChat?{" "}
-                  <span
-                    onClick={() => navigate("/register")}
-                    style={{
-                      textDecoration: "underline",
-                      color: "#45629bff",
-                      cursor: "pointer",
-                    }}
-                  >
-                    Create an account
-                  </span>
-                </Text>
+              </ProForm> */}
             </div>
 
             {/* Right Section - Image */}
@@ -214,7 +203,7 @@ const Login = () => {
           </div>
         </Card>
       </div>
-    </>
+    </div>
   );
 };
 

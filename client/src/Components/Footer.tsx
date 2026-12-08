@@ -4,7 +4,7 @@ import { Row, Col } from "antd";
 
 const Footer: React.FC = () => {
   return (
-    <div style={{ backgroundColor: "#E8F0F8", padding: "40px 80px", marginTop: "50px" }}>
+    <div style={{ backgroundColor: "#E8F0F8", padding: "40px 80px" }}>
       <Row gutter={32}>
         {/* Logo and Description */}
         <Col xs={24} md={8}>

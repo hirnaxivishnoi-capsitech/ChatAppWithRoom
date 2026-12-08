@@ -93,7 +93,7 @@ const LandingPage = () => {
   return (
     <div className="page-container">
       <Header />
-      <div className="d-flex my-32">
+      <div className="d-flex" style={{background: "#fff", padding: "2rem 2rem"}}>
         <img
           src="BannerGirl1.png"
           width={"45%"}
