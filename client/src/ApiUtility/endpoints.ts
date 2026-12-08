@@ -21,6 +21,8 @@ export const endpoints = {
   message:{
     createMessage:`${BASE_URL}/Message/CreateMessage`,
     getMessagesByRoomId:`${BASE_URL}/Message/GetMessagesByRoomId`,
-    uploadFime:`${BASE_URL}/Message/UploadFile`
+    uploadFime:`${BASE_URL}/Message/UploadFile`,
+    deleteMessage:`${BASE_URL}/Message`,
+    editMessage:`${BASE_URL}/Message/Edit`
   }
 };
