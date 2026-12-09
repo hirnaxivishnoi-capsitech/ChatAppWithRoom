@@ -1,5 +1,6 @@
 import { BrowserRouter } from "react-router-dom";
 import "./App.css";
+import { Analytics } from "@vercel/analytics/react";
 import { ConfigProvider } from "antd";
 import { useSelector } from "react-redux";
 import { token } from "./store/authSlice";
@@ -27,6 +28,7 @@ function App() {
       }}
     >
        <BrowserRouter>
+      <Analytics />
       {isAuthenticated ? <AuthorizedRoutes /> : <UnAuthorizedRoute />}
     </BrowserRouter>
     </ConfigProvider>
