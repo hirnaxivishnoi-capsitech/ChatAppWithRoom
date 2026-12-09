@@ -6,7 +6,7 @@ import { encryptTransform } from "redux-persist-transform-encrypt";
 import persistStore from "redux-persist/es/persistStore";
 
 const encryptor = encryptTransform({
-  secretKey: `${import.meta.env.REACT_APP_SECERT_KEY}`,
+  secretKey: `${import.meta.env.VITE_SECRET_KEY}`,
   onError: function (error) {
     console.error('Encryption/Decryption Error:', error);
   },
@@ -32,16 +32,18 @@ export const store = configureStore({
     }),
 });
 
-const saveToSessionStorage = (state: RootState) => {
-  try {
-    const serializedState = JSON.stringify(state);
-    sessionStorage.setItem("state", serializedState);
-  } catch (e) {
-    console.log(e);
-  }
-};
- 
-store.subscribe(() => saveToSessionStorage(store.getState()));
+// ---------- DEV ONLY: readable state copy in sessionStorage for debugging ----------
+if (import.meta.env.DEV) {
+  store.subscribe(() => {
+    try {
+      sessionStorage.setItem("state", JSON.stringify(store.getState()));
+    } catch (e) {
+      console.log(e);
+    }
+  });
+} else {
+  sessionStorage.removeItem("state");
+}
  
 
 export const persistor = persistStore(store);
