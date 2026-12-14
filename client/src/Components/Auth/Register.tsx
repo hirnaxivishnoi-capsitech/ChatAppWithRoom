@@ -2,7 +2,8 @@ import { Button, Card, Form, Input, notification, Typography } from "antd";
 import { useNavigate } from "react-router-dom";
 import { LockOutlined, MailOutlined, UserOutlined } from "@ant-design/icons";
 import Header from "../Header";
-import "../../Css/Register.css"; // ✅ Add your stylesheet
+import "../../Css/Register.css";
+import "../../Css/Auth.css";
 import { useRegister } from "../../Services/RegisterService";
 
 const { Title, Text } = Typography;
@@ -53,10 +54,9 @@ const Register = () => {
     <div style={{ minHeight: "100vh", backgroundColor: "#fff" }}>
       {contextHolder}
       <Header />
-      <div   className="d-flex"
-        style={{ justifyContent: "center", marginTop: 30 }}>
+      <main className="auth-content">
         <Card
-          className="register-card"
+          className="register-card auth-card"
           // title={
           //   <div className="register-title">
           //     <LoginOutlined className="register-icon" />
@@ -64,9 +64,9 @@ const Register = () => {
           //   </div>
           // }
         >
-          <div style={{ display: "flex", flexWrap: "wrap" }}>
+          <div className="auth-layout">
             {/* Left Section - Form */}
-            <div style={{ flex: 1 }}>
+            <div className="auth-form">
               <Title
                 level={3}
                 style={{ color: "#45629bff", marginBottom: 0 }}
@@ -213,17 +213,7 @@ const Register = () => {
             </div>
 
             {/* Right Section - Image */}
-            <div
-              style={{
-                flex: 1,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                padding: 20,
-                borderTopRightRadius: 12,
-                borderBottomRightRadius: 12,
-              }}
-            >
+            <div className="auth-image-panel">
               <img
                 src="/Signup-amico.png"
                 alt="Login Illustration"
@@ -232,7 +222,7 @@ const Register = () => {
             </div>
           </div>
         </Card>
-      </div>
+      </main>
     </div>
   );
 };

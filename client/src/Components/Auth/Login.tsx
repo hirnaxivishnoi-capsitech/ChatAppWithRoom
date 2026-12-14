@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { LockOutlined, MailOutlined } from "@ant-design/icons";
 import Header from "../Header";
 import { useLogin } from "../../Services/loginService";
+import "../../Css/Auth.css";
 // import { ProForm, ProFormText } from "@ant-design/pro-components";
 const { Title, Text } = Typography;
 
@@ -45,22 +46,17 @@ const Login = () => {
     <div style={{ minHeight: "100vh", backgroundColor: "#fff" }}>
       {contextHolder}
       <Header />
-      <div
-        className="d-flex"
-        style={{ justifyContent: "center", marginTop: 30 }}
-      >
+      <main className="auth-content">
         <Card
+          className="auth-card"
           style={{
-            width: 900,
-            padding: 0,
             borderRadius: 12,
             backgroundColor: "#E8F0F8",
-            boxShadow: "0 6px 20px rgba(0, 0, 0, 0.1)",
           }}
         >
-          <div style={{ display: "flex", flexWrap: "wrap" }}>
+          <div className="auth-layout">
             {/* Left Section - Form */}
-            <div style={{ flex: 1, padding: "40px 32px" }}>
+            <div className="auth-form">
               <Title level={3} style={{ color: "#45629bff", marginBottom: 0 }}>
                 {/* <img  src="https://cdn-icons-png.flaticon.com/128/295/295128.png" className="px-8" width={40}/> */}
                 Welcome Back To Your Dashboard
@@ -183,17 +179,7 @@ const Login = () => {
             </div>
 
             {/* Right Section - Image */}
-            <div
-              style={{
-                flex: 1,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                padding: 20,
-                borderTopRightRadius: 12,
-                borderBottomRightRadius: 12,
-              }}
-            >
+            <div className="auth-image-panel">
               <img
                 src="/Signup-amico.png"
                 alt="Login Illustration"
@@ -202,7 +188,7 @@ const Login = () => {
             </div>
           </div>
         </Card>
-      </div>
+      </main>
     </div>
   );
 };
