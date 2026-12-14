@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ArrowRightOutlined } from "@ant-design/icons";
 import { Button, Card, Col, Row } from "antd";
 import Footer from "./Footer";
@@ -6,6 +6,16 @@ import { useNavigate } from "react-router-dom";
 import Header from "./Header";
 
 const LandingPage = () => {
+  useEffect(() => {
+    document.title = "HiveChat | Real-Time Chat Rooms";
+    document
+      .querySelector<HTMLMetaElement>('meta[name="description"]')
+      ?.setAttribute(
+        "content",
+        "Create public or private chat rooms, share files, and talk with people in real time on HiveChat.",
+      );
+  }, []);
+
   const steps = [
     {
       step: 1,
@@ -81,31 +91,30 @@ const LandingPage = () => {
       title: "For Teams",
       description:
         "Create private rooms for secure team collaboration, manage tasks, share files, and stay connected with real-time updates.",
-      image: "Selectingteam-amico.png", 
+      image: "/Selectingteam-amico.png",
     },
     communities: {
       title: "For Communities",
       description:
         "Join public chat rooms, discover new people, and have meaningful conversations with interactive features and emoji reactions.",
-      image: "GroupChat-amico.svg",
+      image: "/GroupChat-amico.svg",
     },
   };
   return (
     <div className="page-container">
       <Header />
-      <div className="d-flex" style={{background: "#fff", padding: "2rem 2rem"}}>
+      <div className="landing-hero d-flex" style={{ background: "#fff" }}>
         <img
-          src="BannerGirl1.png"
-          width={"45%"}
-          className="mx-8"
+          src="/BannerGirl1.png"
+          className="landing-hero-image"
           style={{ borderRadius: "10px" }}
           alt="Illustration of user chatting"
         />
-        <div className="w-50">
+        <div className="landing-hero-content">
           <h1 className="">Real-Time Connection, Your Way.</h1>
         
-           <p className=" w-75">
-            Dive into a world where your words flow freely and your ideas come to life. Create private havens for your conversations or join vibrant public communities. With features like **real-time typing indicators** and dynamic **emoji reactions**, every interaction becomes meaningful.
+           <p>
+            Dive into a world where your words flow freely and your ideas come to life. Create private havens for your conversations or join vibrant public communities. With features like <strong>real-time typing indicators</strong> and dynamic <strong>emoji reactions</strong>, every interaction becomes meaningful.
           </p>
           <div>
             <Button className="btn btn-dark mx-4 "  onClick={() => navigate("/login")}>
@@ -141,7 +150,7 @@ const LandingPage = () => {
         </div>
       </div> */}
       <div style={{ background: "linear-gradient(135deg, #f9f9f9, #e6ecff)", padding: "2rem 2rem" }}>
-  <h1
+  <h2
     style={{
       textAlign: "center",
       color: "#45629bff",
@@ -150,14 +159,14 @@ const LandingPage = () => {
     }}
   >
         How HiveChat Powers Real-Time Connection
-      </h1>
-      <div className="d-flex">
+      </h2>
+      <div className="landing-summary d-flex">
         <div
-          className="px-16"
+          className="landing-summary-content px-16"
           style={{ justifyContent: "center", margin: "auto" }}
         >
           <Row gutter={[18, 18]}>
-            <Col span={12}>
+            <Col xs={24} md={12}>
               <div className="equal-height-card">
                 <Card
                   title={
@@ -182,7 +191,7 @@ const LandingPage = () => {
               </div>
             </Col>
 
-            <Col span={12}>
+            <Col xs={24} md={12}>
               <div className="equal-height-card">
                 <Card
                   title={
@@ -206,7 +215,7 @@ const LandingPage = () => {
               </div>
             </Col>
 
-            <Col span={12}>
+            <Col xs={24} md={12}>
               <div className="equal-height-card">
                 <Card
                   title={
@@ -231,7 +240,7 @@ const LandingPage = () => {
               </div>
             </Col>
 
-            <Col span={12}>
+            <Col xs={24} md={12}>
               <div className="equal-height-card">
                 <Card
                   title={
@@ -257,7 +266,11 @@ const LandingPage = () => {
             </Col>
           </Row>
         </div>
-        <img src="Girl.png" width={400} />
+        <img
+          src="/Girl.png"
+          className="landing-summary-image"
+          alt="Illustration of a person using HiveChat"
+        />
       </div>
       </div>
       
@@ -297,15 +310,15 @@ const LandingPage = () => {
     </div>
       <div style={{ background: "linear-gradient(135deg, #f9f9f9, #e6ecff)", padding: "2rem 2rem" }}>
      
-      <div className="d-flex px-16"
+      <div className="landing-tabs d-flex px-16"
        >
         <img
           src={content[activeTab as keyof typeof content].image}
           alt={content[activeTab as keyof typeof content].title}
-          width="40%"
+          className="landing-tabs-image"
           style={{ borderRadius: "12px" }}
         />
-        <div style={{ width: "50%", paddingLeft: "2rem" }}>
+        <div className="landing-tabs-content">
         <h2 style={{  color:'#45629bff',fontSize:'2rem'}} className="d-center">
        <img src='/HiveChatLogo.png' width={41.8} className="mr-8"/> HiveChat: Your Space, Your Rules
       </h2>
@@ -344,9 +357,9 @@ const LandingPage = () => {
         <h2 className="text-center" style={{color:'#45629bff'}}>
           How It Works
         </h2>
-        <Row gutter={32} justify="center" style={{ padding: "2rem 5rem" }}>
+        <Row gutter={32} justify="center" className="landing-steps">
           {steps.map((item, index) => (
-            <Col key={index} span={6}>
+            <Col key={index} xs={24} md={8}>
               <div
                 style={{
                   backgroundColor: item.bgColor,

@@ -4,11 +4,18 @@ import LandingPage from '../LandingPage'
 import { useSelector } from 'react-redux'
 import { token } from '../../store/authSlice'
 import { Routes,Route } from 'react-router-dom'
+import PublicPage from '../PublicPage'
+import { publicPages } from '../PublicPageRoutes'
 
 const UnAuthorizedRoute = () => {
     const selector = useSelector(token);
     const isAuthenticated = selector ? true : false;
     const routeConfig = [
+        ...publicPages.map((page) => ({
+            path: page.path,
+            element: <PublicPage page={page.id} articleSectionIndex={page.articleSectionIndex} />,
+            condition: true
+        })),
         {
             path:'/landing',
             element:<LandingPage/>,

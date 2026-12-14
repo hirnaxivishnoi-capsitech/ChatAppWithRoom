@@ -1,4 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.hivechat.me/</loc></url>
+  <url><loc>https://www.hivechat.me/features</loc></url>
+  <url><loc>https://www.hivechat.me/rooms</loc></url>
+  <url><loc>https://www.hivechat.me/file-sharing</loc></url>
+  <url><loc>https://www.hivechat.me/faqs</loc></url>
+  <url><loc>https://www.hivechat.me/about</loc></url>
+  <url><loc>https://www.hivechat.me/contact</loc></url>
+  <url><loc>https://www.hivechat.me/privacy</loc></url>
+  <url><loc>https://www.hivechat.me/terms</loc></url>
+  <url><loc>https://www.hivechat.me/articles</loc></url>
+  <url><loc>https://www.hivechat.me/articles/private-chat-room-for-your-team</loc></url>
+  <url><loc>https://www.hivechat.me/articles/moderating-a-community-chat</loc></url>
+  <url><loc>https://www.hivechat.me/articles/file-sharing-in-chat</loc></url>
 </urlset>

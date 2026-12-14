@@ -360,3 +360,158 @@ height: auto;
 .ant-layout-header {
   line-height: 30px;
 }
+
+.site-footer {
+  padding: 40px 80px;
+}
+
+.landing-hero {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 2rem;
+}
+
+.landing-hero-image {
+  flex: 0 1 43%;
+  width: 43%;
+  min-width: 280px;
+  height: auto;
+  object-fit: contain;
+}
+
+.landing-hero-content {
+  flex: 1 1 45%;
+  min-width: 280px;
+}
+
+.landing-hero-content p {
+  max-width: 75%;
+}
+
+.landing-summary {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.landing-summary-content {
+  flex: 1 1 60%;
+}
+
+.landing-summary-image {
+  flex: 0 1 360px;
+  max-width: 32%;
+  height: auto;
+  object-fit: contain;
+}
+
+.landing-tabs {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.landing-tabs-image {
+  flex: 0 1 40%;
+  width: 40%;
+  height: auto;
+  object-fit: contain;
+}
+
+.landing-tabs-content {
+  flex: 1 1 48%;
+  min-width: 280px;
+  padding-left: 2rem;
+}
+
+.landing-steps {
+  padding: 2rem 5rem;
+}
+
+.article-screenshot {
+  margin: 2rem 0;
+}
+
+.article-screenshot img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #dce5ef;
+  border-radius: 12px;
+}
+
+.article-screenshot figcaption {
+  margin-top: 8px;
+  color: #45629bff;
+  font-size: 14px;
+}
+
+@media (max-width: 767px) {
+  .site-footer {
+    padding: 40px 24px;
+  }
+
+  .landing-hero {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 24px !important;
+  }
+
+  .landing-hero-image,
+  .landing-hero-content {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .landing-hero-image {
+    max-width: 420px;
+    align-self: center;
+  }
+
+  .landing-hero-content p {
+    max-width: 100%;
+  }
+
+  .landing-summary {
+    flex-direction: column;
+  }
+
+  .landing-summary-content {
+    width: 100%;
+    padding: 0;
+  }
+
+  .landing-summary-image {
+    width: 100%;
+    max-width: 400px;
+    flex-basis: auto;
+  }
+
+  .landing-tabs {
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .landing-tabs-image,
+  .landing-tabs-content {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .landing-tabs-image {
+    max-width: 520px;
+  }
+
+  .landing-tabs-content {
+    padding-left: 0;
+  }
+
+  .landing-steps {
+    padding: 2rem 1rem;
+  }
+
+  .page-container h1 {
+    font-size: 2.4rem;
+  }
+}
