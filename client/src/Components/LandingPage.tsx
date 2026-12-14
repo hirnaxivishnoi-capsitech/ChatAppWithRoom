@@ -357,9 +357,9 @@ const LandingPage = () => {
         <h2 className="text-center" style={{color:'#45629bff'}}>
           How It Works
         </h2>
-        <Row gutter={32} justify="center" className="landing-steps">
+        <Row gutter={[32,16]} justify="center" className="landing-steps" >
           {steps.map((item, index) => (
-            <Col key={index} xs={24} md={8}>
+            <Col key={index} xs={24} md={8} lg={6}>
               <div
                 style={{
                   backgroundColor: item.bgColor,
