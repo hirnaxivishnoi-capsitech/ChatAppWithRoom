@@ -46,9 +46,10 @@ const { Title, Text } = Typography;
 
 interface UserSettingsProps {
   connection: signalR.HubConnection | null;
+  onOpen?: () => void;
 }
 
-const UserSettings: React.FC<UserSettingsProps> = ({ connection }) => {
+const UserSettings: React.FC<UserSettingsProps> = ({ connection, onOpen }) => {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
@@ -58,7 +59,10 @@ const UserSettings: React.FC<UserSettingsProps> = ({ connection }) => {
   const { data: YourRooms } = useGetYourRoom(userInfo?.id);
   const [selectedMenuKey, setSelectedMenuKey] = useState("1");
   const DeleteRoomMutate = useDeleteRoom(userInfo?.id);
-  const showModal = () => setOpen(true);
+  const showModal = () => {
+    onOpen?.();
+    setOpen(true);
+  };
   const [api, contextHolder] = notification.useNotification();
   const { mutate: UserUpdateMuate } = useUpdateUser(userInfo?.id);
   const { data: UserDetail } = useGetUser(userInfo?.id);

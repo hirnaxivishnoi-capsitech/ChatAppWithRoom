@@ -69,6 +69,7 @@ const SidebarLayout: React.FC = () => {
   const handleRoomPreviewModal = (room: any) => {
     setselectedAvailableRoom(room);
     setPreviewModal(true);
+    setMobileSidebarOpen(false);
   };
 
   // const handleJoinRoom = () => {};
@@ -248,7 +249,10 @@ const SidebarLayout: React.FC = () => {
                 </Text>
               </div>
             </div>
-            <UserSettings connection={connection} />
+            <UserSettings
+              connection={connection}
+              onOpen={() => setMobileSidebarOpen(false)}
+            />
             {/* <SettingOutlined className="fs-16" /> */}
           </div>
           <Divider style={{ margin: "7px 0 15px 0" }} />
