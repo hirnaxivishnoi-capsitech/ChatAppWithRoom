@@ -310,7 +310,7 @@ const ChatCompent: React.FC<ChatComponentProps> = ({
   };
 
   return (
-    <div style={{ width: "100%" }}>
+    <div className="chat-messages" style={{ width: "100%" }}>
       {contextHolder}
       {chat?.map((msg: any, index: any) => {
         const prevMsg = chat[index - 1];
@@ -741,7 +741,7 @@ const ChatCompent: React.FC<ChatComponentProps> = ({
       <div ref={messagesEndRef} className="mb-64" />
 
       <div
-        className="d-flex"
+        className="d-flex chat-composer"
         style={{
           position: "fixed",
           bottom: 10,

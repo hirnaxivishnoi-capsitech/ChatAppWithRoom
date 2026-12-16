@@ -1,4 +1,8 @@
-import { LockOutlined, UnlockOutlined } from "@ant-design/icons";
+import {
+  CloseOutlined,
+  LockOutlined,
+  UnlockOutlined,
+} from "@ant-design/icons";
 import {
   Avatar,
   Button,
@@ -89,6 +93,7 @@ const PreviewRoomModal: React.FC<Props> = ({
     <>
       {contextHolder}
       <Drawer
+        className="preview-room-drawer"
         open={visible}
         onClose={onClose}
         width={420}
@@ -99,6 +104,13 @@ const PreviewRoomModal: React.FC<Props> = ({
         headerStyle={{ display: "none" }}
         style={{ borderRadius: "12px 0 0 12px", overflow: "hidden" }}
       >
+        <Button
+          className="preview-room-close"
+          type="text"
+          icon={<CloseOutlined />}
+          aria-label="Close room preview"
+          onClick={onClose}
+        />
         <div
           style={{
             height: "100%",

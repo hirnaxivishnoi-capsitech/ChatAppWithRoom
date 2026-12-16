@@ -12,12 +12,15 @@ import {
   Row,
   Col,
   Space,
+  Button,
 } from "antd";
 import {
   LockOutlined,
   MoreOutlined,
   LogoutOutlined,
   UnlockOutlined,
+  CloseOutlined,
+  MenuOutlined,
 } from "@ant-design/icons";
 import { useSelector } from "react-redux";
 import { userData } from "../../store/authSlice";
@@ -31,6 +34,7 @@ import {
 import PreviewRoomModal from "../ChatComponents/PreviewRoomModal";
 import * as signalR from "@microsoft/signalr";
 import { HUB_URL } from "../../ApiUtility/endpoints";
+import "../../Css/ChatResponsive.css";
 
 const { Sider, Content, Header } = Layout;
 const { Text, Title } = Typography;
@@ -55,9 +59,11 @@ const SidebarLayout: React.FC = () => {
   );
   const [api, contextHolder] = notification.useNotification();
   const [showMembers, setShowMembers] = useState(false);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
   const handleClick = (room: any) => {
     setSelectedRoom(room);
+    setMobileSidebarOpen(false);
   };
 
   const handleRoomPreviewModal = (room: any) => {
@@ -70,6 +76,7 @@ const SidebarLayout: React.FC = () => {
   const handleJoinRoom = (room: any) => {
     setSelectedRoom(room);
     setPreviewModal(false);
+    setMobileSidebarOpen(false);
   };
 
   useEffect(() => {
@@ -185,6 +192,7 @@ const SidebarLayout: React.FC = () => {
       {contextHolder}
       <Layout style={{ height: "100vh" }}>
         <Sider
+          className={`chat-sidebar ${mobileSidebarOpen ? "mobile-open" : ""}`}
           width={300}
           style={{
             borderRight: "2px solid #D5E1F0",
@@ -520,6 +528,14 @@ const SidebarLayout: React.FC = () => {
           </>
           {/* )} */}
         </Sider>
+        {mobileSidebarOpen && (
+          <button
+            type="button"
+            className="chat-sidebar-backdrop"
+            aria-label="Close room menu"
+            onClick={() => setMobileSidebarOpen(false)}
+          />
+        )}
 
         <Layout>
           <Header
@@ -533,51 +549,60 @@ const SidebarLayout: React.FC = () => {
               alignItems: "center",
             }}
           >
-            <Space
-              size="middle"
-              style={{ cursor: "pointer" }}
-              onClick={() => setShowMembers((prev) => !prev)}
-            >
-              {selectedRoom && (
-                <>
-              { selectedRoom?.roomImage ? (
-                <img
-                  src={selectedRoom?.roomImage}
-                  alt="Room"
-                  style={{
-                    width: "35px",
-                    height: "35px",
-                    borderRadius: "50%",
-                    objectFit: "cover",
-                  }}
-                />
-              ) : (
-                <Avatar
-                  size={40}
-                  style={{
-                    backgroundColor: "#fff",
-                    color: "#1D3557",
-                    fontWeight: "500",
-                    border: "2px solid #E0EAFC",
-                    boxShadow: "0 2px 8px rgba(0,0,0,0.05)",
-                  }}
-                >
-                  {selectedRoom?.name?.charAt(0).toUpperCase()}
-                </Avatar>
-              )}
-              </>
-            )}
-              <Space direction="vertical" size={-4}>
-                <Title level={4} style={{ margin: 0, lineHeight: 1 }}>
-                  {selectedRoom?.name || "Select a room"}
-                </Title>
-                <Text type="secondary" style={{ fontSize: 12 }}>
-                  {selectedRoom?.description && (
-                    <span> {selectedRoom.description}</span>
-                  )}
-                </Text>
+            <div className="chat-header-room">
+              <Button
+                className="mobile-sidebar-toggle"
+                type="text"
+                icon={<MenuOutlined />}
+                aria-label="Open room menu"
+                onClick={() => setMobileSidebarOpen(true)}
+              />
+              <Space
+                size="middle"
+                style={{ cursor: "pointer", minWidth: 0 }}
+                onClick={() => setShowMembers((prev) => !prev)}
+              >
+                {selectedRoom && (
+                  <>
+                    {selectedRoom?.roomImage ? (
+                      <img
+                        src={selectedRoom?.roomImage}
+                        alt="Room"
+                        style={{
+                          width: "35px",
+                          height: "35px",
+                          borderRadius: "50%",
+                          objectFit: "cover",
+                        }}
+                      />
+                    ) : (
+                      <Avatar
+                        size={40}
+                        style={{
+                          backgroundColor: "#fff",
+                          color: "#1D3557",
+                          fontWeight: "500",
+                          border: "2px solid #E0EAFC",
+                          boxShadow: "0 2px 8px rgba(0,0,0,0.05)",
+                        }}
+                      >
+                        {selectedRoom?.name?.charAt(0).toUpperCase()}
+                      </Avatar>
+                    )}
+                  </>
+                )}
+                <Space direction="vertical" size={-4}>
+                  <Title level={4} style={{ margin: 0, lineHeight: 1 }}>
+                    {selectedRoom?.name || "Select a room"}
+                  </Title>
+                  <Text type="secondary" style={{ fontSize: 12 }}>
+                    {selectedRoom?.description && (
+                      <span> {selectedRoom.description}</span>
+                    )}
+                  </Text>
+                </Space>
               </Space>
-            </Space>
+            </div>
             <Dropdown
               menu={{ items, onClick: handleMenuClick }}
               placement="bottomRight"
@@ -617,6 +642,7 @@ const SidebarLayout: React.FC = () => {
         </Layout>
         {showMembers && (
           <div
+            className="chat-members-panel"
             style={{
               width: "300px",
               borderLeft: "2px solid #D5E1F0",
@@ -625,9 +651,20 @@ const SidebarLayout: React.FC = () => {
               overflowY: "auto",
             }}
           >
-            <Title level={5} style={{ color: "#1D3557", marginBottom: "20px" }}>
-              Participants
-            </Title>
+            <div className="chat-members-heading">
+              <Title
+                level={5}
+                style={{ color: "#1D3557", marginBottom: "20px" }}
+              >
+                Participants
+              </Title>
+              <Button
+                type="text"
+                icon={<CloseOutlined />}
+                aria-label="Close participants"
+                onClick={() => setShowMembers(false)}
+              />
+            </div>
             {selectedRoom?.membersName?.map((name: string, index: number) => {
               // Logic for dynamic avatar color (for variety)
               const avatarColors = [
