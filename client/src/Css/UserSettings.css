@@ -260,6 +260,8 @@ body {
   }
 
   .user-settings-modal .ant-modal-body {
+    display: flex;
+    flex-direction: column;
     flex: 1 1 auto;
     min-height: 0;
     padding: 0;
@@ -277,7 +279,8 @@ body {
 
   .user-settings-layout {
     display: flex;
-    height: 100%;
+    flex: 1 1 auto;
+    height: auto;
     min-height: 0;
     overflow: hidden;
     flex-direction: column;
@@ -345,15 +348,19 @@ body {
   }
 
   .user-settings-layout > .ant-layout {
+    display: flex;
     flex: 1 1 auto;
     width: 100%;
     min-width: 0;
     min-height: 0;
+    height: auto;
+    flex-direction: column;
     overflow: hidden;
   }
 
   .settings-content {
-    height: 100%;
+    flex: 1 1 auto;
+    height: auto;
     width: 100%;
     box-sizing: border-box;
     min-height: 0;
