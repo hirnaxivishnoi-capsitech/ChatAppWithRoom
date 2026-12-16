@@ -33,11 +33,14 @@ import { userData } from "../../store/authSlice";
 // import * as signalR from "@microsoft/signalr";
 const { TextArea } = Input;
 const { Text } = Typography;
+interface CreateNJoinRoomProps {
+  onOpen?: () => void;
+}
 // interface ChatComponentProps {
 //   connection: signalR.HubConnection | null;
 //   // selectedRoom: any;
 // }
-const CreateNJoinRoom: React.FC = () => {
+const CreateNJoinRoom: React.FC<CreateNJoinRoomProps> = ({ onOpen }) => {
   const [form] = Form.useForm();
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -54,7 +57,10 @@ const CreateNJoinRoom: React.FC = () => {
 
   const [api, contextHolder] = notification.useNotification();
 
-  const showModal = () => setOpen(true);
+  const showModal = () => {
+    onOpen?.();
+    setOpen(true);
+  };
 
   const handleCancel = () => {
     form.resetFields();

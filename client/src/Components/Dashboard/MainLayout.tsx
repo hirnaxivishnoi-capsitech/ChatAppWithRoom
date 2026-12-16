@@ -283,7 +283,9 @@ const SidebarLayout: React.FC = () => {
                   </Title>
                 </Col>
                 <Col>
-                  <CreateNJoinRoom />
+                  <CreateNJoinRoom
+                    onOpen={() => setMobileSidebarOpen(false)}
+                  />
                   {/* <CreateNJoinRoom connection={connection} /> */}
                 </Col>
               </Row>

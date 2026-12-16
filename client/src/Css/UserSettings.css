@@ -112,6 +112,9 @@ body {
 .setting-card {
   border-radius: var(--border-radius-large);
   box-shadow: var(--shadow-light);
+}
+
+.setting-card .ant-card-body {
   padding: 24px;
 }
 
@@ -264,7 +267,7 @@ body {
   }
 
   .user-settings-layout {
-    height: min(68dvh, 600px);
+    height: min(82dvh, 700px);
     min-height: 0;
     flex-direction: column;
   }
@@ -297,19 +300,46 @@ body {
     padding: 16px;
   }
 
+  .profile-card .ant-card-body {
+    padding: 16px;
+  }
+
   .profile-header {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    align-items: center;
     gap: 12px;
     padding-bottom: 16px;
   }
 
+  .profile-header .user-info {
+    min-width: 0;
+  }
+
+  .profile-header .user-info .ant-typography {
+    overflow-wrap: anywhere;
+  }
+
   .edit-profile-btn {
     position: static;
-    margin-left: auto;
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin: 0;
     transform: none;
   }
 
-  .setting-card {
+  .profile-card form {
+    width: 100%;
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .settings-content {
+    padding: 12px;
+  }
+
+  .profile-card .ant-card-body {
     padding: 12px;
   }
 }
