@@ -37,6 +37,15 @@
   z-index: 5;
 }
 
+.chat-emoji-picker {
+  position: absolute;
+  right: 0;
+  bottom: 50px;
+  z-index: 6;
+  width: 350px;
+  height: 450px;
+}
+
 .chat-composer .ant-upload,
 .chat-composer .ant-btn {
   flex-shrink: 0;
@@ -135,6 +144,14 @@
   .chat-composer .ant-btn-lg {
     width: 40px;
     height: 40px;
+  }
+
+  .chat-emoji-picker {
+    position: fixed;
+    right: 12px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    width: min(350px, calc(100vw - 24px));
+    height: min(450px, calc(100dvh - 100px));
   }
 
   .chat-messages {

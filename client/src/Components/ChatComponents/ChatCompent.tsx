@@ -818,8 +818,12 @@ const ChatCompent: React.FC<ChatComponentProps> = ({
           />
 
           {showEmojiPicker && (
-            <div style={{ position: "absolute", bottom: "50px", right: 0 }}>
-              <EmojiPicker onEmojiClick={onEmojiClick} />
+            <div className="chat-emoji-picker">
+              <EmojiPicker
+                onEmojiClick={onEmojiClick}
+                width="100%"
+                height="100%"
+              />
             </div>
           )}
         </div>
