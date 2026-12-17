@@ -51,7 +51,7 @@ const ChangePassword = () => {
           form={form}
           submitter={{
             searchConfig: {
-              submitText: "Change Password",
+              submitText: "Save",
               resetText:"Cancel",
             },
             submitButtonProps: {

@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import {
-  Layout,
   Menu,
   Form,
   Input,
@@ -41,7 +40,6 @@ import * as signalR from "@microsoft/signalr";
 import { useGetUser, useUpdateUser } from "../../Services/UserService";
 import ChangePassword from "./ChangePassword";
 
-const { Sider, Content } = Layout;
 const { Title, Text } = Typography;
 
 interface UserSettingsProps {
@@ -537,25 +535,15 @@ const UserSettings: React.FC<UserSettingsProps> = ({ connection, onOpen }) => {
         wrapClassName="user-settings-modal"
         footer={[
           <div style={{ padding: "0 24px 24px" }}>
-            {isEditing && (
-              <Button
-                key="submit"
-                type="primary"
-                loading={loading}
-                onClick={() => form.submit()}
-                className="mr-16"
-              >
-                Save Changes
-              </Button>
-            )}
+            
             <Button key="back" onClick={handleCancel}>
               Close
             </Button>
           </div>,
         ]}
       >
-        <Layout className="user-settings-layout">
-          <Sider className="settings-sider" width={240}>
+        <div className="user-settings-layout">
+          <nav className="settings-sider" aria-label="User settings">
             <Menu
               mode="inline"
               defaultSelectedKeys={["1"]}
@@ -589,17 +577,15 @@ const UserSettings: React.FC<UserSettingsProps> = ({ connection, onOpen }) => {
                 </Menu.Item>
               </Menu>
             </div>
-          </Sider>
+          </nav>
 
-          <Layout>
-            <Content className="settings-content">
-              {selectedMenuKey === "1" && renderProfileSection()}
-              {selectedMenuKey === "2" && renderYourRoomsSection()}
-              {selectedMenuKey === "3" && renderHistorySection()}
-              {selectedMenuKey === "4" && <ChangePassword/>}
-            </Content>
-          </Layout>
-        </Layout>
+          <main className="settings-content">
+            {selectedMenuKey === "1" && renderProfileSection()}
+            {selectedMenuKey === "2" && renderYourRoomsSection()}
+            {selectedMenuKey === "3" && renderHistorySection()}
+            {selectedMenuKey === "4" && <ChangePassword />}
+          </main>
+        </div>
       </Modal>
     </>
   );

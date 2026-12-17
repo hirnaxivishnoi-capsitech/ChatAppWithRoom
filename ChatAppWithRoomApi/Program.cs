@@ -9,8 +9,11 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var port = Environment.GetEnvironmentVariable("PORT") ?? "8080";
-builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+if (!builder.Environment.IsDevelopment())
+{
+    var port = Environment.GetEnvironmentVariable("PORT") ?? "8080";
+    builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+}
 
 builder.Services.Configure<DatabaseSetting>(
     builder.Configuration.GetSection("DatabaseSettings"));
@@ -78,12 +81,23 @@ builder.Services.AddAuthentication(options =>
 builder.Services.AddAuthorization();
 
 var MyAllowSpecificOrigins = "_myAllowSpecificOrigins";
+var allowedOrigins = new List<string>
+{
+    "https://hivechat.me",
+    "https://www.hivechat.me",
+    "https://chat-app-with-room.vercel.app"
+};
+if (builder.Environment.IsDevelopment())
+{
+    allowedOrigins.Add("http://localhost:5173");
+}
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy(name: MyAllowSpecificOrigins,
         policy =>
         {
-            policy.WithOrigins("https://hivechat.me", "https://www.hivechat.me", "https://chat-app-with-room.vercel.app") 
+            policy.WithOrigins(allowedOrigins.ToArray())
                   .AllowAnyHeader()
                   .AllowAnyMethod()
                   .AllowCredentials();
