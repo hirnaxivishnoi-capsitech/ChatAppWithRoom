@@ -34,7 +34,12 @@ namespace ChatAppWithRoomApi.Services
 
         public async Task<List<Message>> GetMessagesByRoomIdAsync(string roomId)
         {
-           var message =  await _messageCollection.Find(x => x.RoomId.Id == roomId && x.IsDeleted == false).SortBy(m => m.CreatedAt).ToListAsync();
+            var filter = Builders<Message>.Filter;
+            var messageFilter = filter.Eq(x => x.RoomId.Id, roomId)
+                & (filter.Eq(x => x.IsDeleted, false) | filter.Exists(x => x.IsDeleted, false));
+            var message = await _messageCollection.Find(messageFilter)
+                .SortBy(m => m.CreatedAt)
+                .ToListAsync();
 
             return message;
 
