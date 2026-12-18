@@ -21,11 +21,11 @@ namespace ChatAppWithRoomApi.Models
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
         public DateTime LastActiveAt { get; set; } = DateTime.UtcNow;
-
+        [BsonIgnoreIfDefault]
         public bool IsOnline { get; set; } = false;
-
+        [BsonIgnoreIfDefault]
         public string Role { get; set; } = "user";
-
+        [BsonIgnoreIfNull]
         public string? RefreshToken { get; set; }
 
         public DateTime? RefreshTimeExpiryTime {  get; set; } = DateTime.UtcNow;
