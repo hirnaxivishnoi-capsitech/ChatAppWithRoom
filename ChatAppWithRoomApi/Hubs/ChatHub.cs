@@ -37,7 +37,7 @@ namespace ChatAppWithRoomApi.Hubs
 
         }
 
-        public async Task JoinRoom(string roomId,string roomName , string userId,string userName)
+        public async Task JoinRoom(string roomId, string roomName, string userId, string userName, bool announceJoin = false)
         {
             await Groups.AddToGroupAsync(Context.ConnectionId, roomId);
 
@@ -46,11 +46,8 @@ namespace ChatAppWithRoomApi.Hubs
             await Clients.Caller.SendAsync("LoadHistory", history);
 
             var room = await _roomServices.GetRoomById(roomId);
-            if (room != null && !room.Members.Any(m => m.Id == userId))
+            if (room != null && (announceJoin || room.Members?.Any(m => m.Id == userId) != true))
             {
-                // Add user to room DB
-
-                // Create system "joined" message
                 var message = new Message
                 {
                     SenderId = new IDNameModel { Id = userId, Name = userName },

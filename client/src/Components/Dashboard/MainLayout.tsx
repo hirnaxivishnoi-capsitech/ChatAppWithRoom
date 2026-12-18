@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import {
   Layout,
   Menu,
@@ -52,6 +52,9 @@ const SidebarLayout: React.FC = () => {
     searchRoom
   );
   const [selectedRoom, setSelectedRoom] = useState<any>(null);
+  const [pendingJoinMessageRoomId, setPendingJoinMessageRoomId] = useState<
+    string | null
+  >(null);
   const [selectedAvailableRoom, setselectedAvailableRoom] = useState<any>(null);
   const [previewModal, setPreviewModal] = useState<boolean>(false);
   const [connection, setConnection] = useState<signalR.HubConnection | null>(
@@ -75,10 +78,17 @@ const SidebarLayout: React.FC = () => {
   // const handleJoinRoom = () => {};
 
   const handleJoinRoom = (room: any) => {
+    setPendingJoinMessageRoomId(room?.id ?? null);
     setSelectedRoom(room);
     setPreviewModal(false);
     setMobileSidebarOpen(false);
   };
+
+  const handleJoinMessageSent = useCallback((roomId: string) => {
+    setPendingJoinMessageRoomId((pendingRoomId) =>
+      pendingRoomId === roomId ? null : pendingRoomId
+    );
+  }, []);
 
   useEffect(() => {
     const newConnection = new signalR.HubConnectionBuilder()
@@ -641,6 +651,8 @@ const SidebarLayout: React.FC = () => {
                   selectedRoom={selectedRoom}
                   connection={connection}
                   showMembers={showMembers}
+                  announceJoin={pendingJoinMessageRoomId === selectedRoom?.id}
+                  onJoinMessageSent={handleJoinMessageSent}
                 />
               )}
             </div>

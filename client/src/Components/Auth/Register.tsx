@@ -21,32 +21,23 @@ const Register = () => {
     // );
 
     try {
-      await registerMutate
-        .mutateAsync(values)
-        .then((res: any) => {
-          if (res?.status) {
-            api.success({ message: res?.message });
-            setTimeout(() => navigate("/login"), 2000);
-          } else {
-            api.error({ message: res?.message });
-          }
-        })
-        .catch((error: any) => {
-          api.error({
-            message: error?.response?.data?.message || "Something went wrong",
-          });
-        })
-        .finally(() => {
-          form.resetFields();
-        });
-    } catch (error: any) {
-      if (error.response?.status === 409) {
-        alert(error.response.data.message || "User already exists.");
+      const res = await registerMutate.mutateAsync(values);
+      if (res?.status) {
+        api.success({ message: res?.message || "Registration successful." });
+        setTimeout(() => navigate("/login"), 2000);
       } else {
-        console.error("Error:", error);
-        alert("Something went wrong during sign up.");
+        api.error({ message: res?.message || "Registration failed." });
       }
-      // form.resetFields();
+    } catch (error: any) {
+      api.error({
+        message:
+          error?.response?.data?.message ||
+          (error?.response?.status === 409
+            ? "User already exists."
+            : "Something went wrong during sign up."),
+      });
+    } finally {
+      form.resetFields();
     }
   };
 

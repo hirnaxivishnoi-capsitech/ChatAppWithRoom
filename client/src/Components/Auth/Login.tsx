@@ -28,8 +28,9 @@ const Login = () => {
       .then((res: any) => {
         if (res?.status) {
           api.success({ message: res?.message });
+          setTimeout(() => navigate("/chat/"), 1000);
         } else {
-          api.error({ message: res?.message });
+          api.error({ message: res?.message || "Login failed." });
         }
       })
       .catch((error: any) => {

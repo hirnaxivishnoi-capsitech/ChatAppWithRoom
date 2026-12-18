@@ -20,14 +20,20 @@ const ChangePassword = () => {
       .mutateAsync(values)
       .then((res: any) => {
         if (res?.status) {
-          api.success({ message: res?.message });
+          api.success({
+            message: res?.message || "Password changed successfully.",
+          });
         } else {
-          api.error({ message: res?.message });
+          api.error({
+            message: res?.message || "Password could not be changed.",
+          });
         }
       })
       .catch((error: any) => {
         api.error({
-          message: error?.response?.data?.message || "Something went wrong",
+          message:
+            error?.response?.data?.message ||
+            "Something went wrong while changing your password.",
         });
       })
       .finally(() => {

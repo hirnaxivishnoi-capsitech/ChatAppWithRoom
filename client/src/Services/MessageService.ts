@@ -8,13 +8,6 @@ import dayjs from "dayjs";
 export const useCreateMessage = () => {
   return useMutation({
     mutationFn: (payload: any) => create(endpoints.message.createMessage, payload),
-    onSuccess: () => {
-      alert("Success");
-    },
-    onError: (error: any) => {
-      console.error("Message creation failed:", error);
-      alert("Message creation failed. Please try again.");
-    },
   });
 };
 
@@ -45,13 +38,6 @@ export const useGetMessagesByRoomId = (roomId: any) => {
  export const useDeleteMessage = () => {
   return useMutation({
     mutationFn: (messageId: string) => remove(endpoints.message.deleteMessage, messageId),
-    onSuccess: (res) => {
-      alert(res?.message || "Message deleted successfully.");
-    },
-    onError: (error: any) => {
-      console.error("Message deletion failed:", error);
-      alert("Message deletion failed. Please try again.");
-    },
   });
 };
 
@@ -59,5 +45,4 @@ export const useEditMessage = () =>
   useMutation({
     mutationFn: async ({ id, content }: { id: string; content: any }) =>
       (await update(endpoints.message.editMessage, id, { content })),
-    onError: (err: any) => alert(err.message || "Failed to edit message"),
   });

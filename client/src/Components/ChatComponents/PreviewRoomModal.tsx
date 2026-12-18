@@ -49,14 +49,14 @@ const PreviewRoomModal: React.FC<Props> = ({
   const JoinRoomMutate = useJoinRoom(userInfo?.id);
   const [api, contextHolder] = notification.useNotification();
 
-  const handleJoin = () => {
+  const handleJoin = async () => {
     if (roomData?.privacy === "Private") {
       if (!showPassword) {
         setShowPassword(true);
         return;
       }
       if (password && password.trim() !== "") {
-        JoinRoomMutate.mutateAsync({
+       await JoinRoomMutate.mutateAsync({
           roomId: roomData?.id,
           userId: userInfo?.id,
           userName: userInfo?.name,
@@ -66,15 +66,14 @@ const PreviewRoomModal: React.FC<Props> = ({
             api.error({ message: `${data?.message}` });
           } else {
             api.success({ message: `${data?.message}` });
-            setTimeout(() => onClose(), 1000);
+            setTimeout(() => {onClose(); onJoin(roomData);}, 1000);
           }
         });
       } else {
         api.error({ message: "Please enter the password" });
       }
     } else {
-      onJoin(roomData);
-      JoinRoomMutate.mutateAsync({
+      await JoinRoomMutate.mutateAsync({
         roomId: roomData?.id,
         userId: userInfo?.id,
         userName: userInfo?.name,
@@ -83,7 +82,7 @@ const PreviewRoomModal: React.FC<Props> = ({
           api.error({ message: `${data?.message}` });
         } else {
           api.success({ message: `${data?.message}` });
-          setTimeout(() => onClose(), 1000);
+          setTimeout(() => {onClose(), onJoin(roomData)},1000);
         }
       });
     }

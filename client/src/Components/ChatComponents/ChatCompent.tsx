@@ -8,6 +8,7 @@ import {
   Tooltip,
   Typography,
   Upload,
+  notification,
 } from "antd";
 import React, { useEffect, useState } from "react";
 import * as signalR from "@microsoft/signalr";
@@ -37,12 +38,40 @@ interface ChatComponentProps {
   selectedRoom: any;
   connection: signalR.HubConnection | null;
   showMembers: boolean;
+  announceJoin?: boolean;
+  onJoinMessageSent?: (roomId: string) => void;
 }
+
+const getErrorMessage = (error: unknown, fallback: string) => {
+  if (typeof error === "object" && error !== null && "response" in error) {
+    const response = error.response;
+    if (
+      typeof response === "object" &&
+      response !== null &&
+      "data" in response
+    ) {
+      const data = response.data;
+      if (
+        typeof data === "object" &&
+        data !== null &&
+        "message" in data &&
+        typeof data.message === "string" &&
+        data.message
+      ) {
+        return data.message;
+      }
+    }
+  }
+
+  return error instanceof Error && error.message ? error.message : fallback;
+};
 
 const ChatCompent: React.FC<ChatComponentProps> = ({
   selectedRoom,
   connection,
   showMembers,
+  announceJoin = false,
+  onJoinMessageSent,
 }) => {
   const userInfo = useSelector(userData);
   // const [connection, setConnection] = useState<signalR.HubConnection | null>(
@@ -64,7 +93,9 @@ const ChatCompent: React.FC<ChatComponentProps> = ({
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
   const UploadFileMutation = useUploadFile();
   const deleteMessage = useDeleteMessage();
-  const [modal, contextHolder] = Modal.useModal();
+  const [modal, modalContextHolder] = Modal.useModal();
+  const [notificationApi, notificationContextHolder] =
+    notification.useNotification();
 
   const editMessage = useEditMessage();
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -83,10 +114,16 @@ const ChatCompent: React.FC<ChatComponentProps> = ({
   const saveEdit = (msg: any) => {
     const text = editText.trim();
     if (!text || text === msg.message) return cancelEdit();
-    debugger;
     editMessage.mutate(
       { id: msg.id, content: text },
-      { onSuccess: cancelEdit }
+      {
+        onSuccess: cancelEdit,
+        onError: (error: unknown) => {
+          notificationApi.error({
+            message: getErrorMessage(error, "Failed to edit message."),
+          });
+        },
+      }
     );
   };
 
@@ -97,7 +134,15 @@ const ChatCompent: React.FC<ChatComponentProps> = ({
       okText: "Delete",
       okButtonProps: { danger: true },
       cancelText: "Cancel",
-      onOk: () => deleteMessage.mutateAsync(id),
+      onOk: async () => {
+        try {
+          await deleteMessage.mutateAsync(id);
+        } catch (error) {
+          notificationApi.error({
+            message: getErrorMessage(error, "Message deletion failed. Please try again."),
+          });
+        }
+      },
     });
   };
   const onEmojiClick = (emojiObject: any) => {
@@ -143,16 +188,19 @@ const ChatCompent: React.FC<ChatComponentProps> = ({
   useEffect(() => {
     if (!connection) return;
 
-    if (connection.state !== "Connected") {
+    if (connection.state === "Disconnected") {
       connection
         .start()
         .then(() => {
-          console.log("Connected to SignalR!");
           if (selectedRoom?.id) {
             connectToRoom();
           }
         })
-        .catch((err) => console.error("Connection error: ", err));
+        .catch((error: unknown) => {
+          notificationApi.error({
+            message: getErrorMessage(error, "Unable to connect to chat."),
+          });
+        });
     } else {
       // if (selectedRoom?.id) {
       //   joinRoom();
@@ -165,25 +213,16 @@ const ChatCompent: React.FC<ChatComponentProps> = ({
       connection.off("LoadHistory");
       connection.off("MessageDeleted");
     };
-  }, [connection, selectedRoom?.id]);
+  }, [connection, selectedRoom?.id, notificationApi]);
 
   const connectToRoom = () => {
     if (connection?.state === "Connected" && selectedRoom?.id) {
-      connection.invoke(
-        "JoinRoom",
-        selectedRoom?.id,
-        selectedRoom?.name,
-        userInfo?.id,
-        userInfo?.name
-      );
-
       connection.on("UserTyping", (roomId: any, userName: string) => {
         if (roomId === selectedRoom?.id && userName !== userInfo?.name) {
           setTypingUser(userName);
           setTimeout(() => setTypingUser(null), 1000);
         }
 
-        console.log(`${userName} is typing...`);
       });
       connection.on("LoadHistory", (historyMessages: any[]) => {
         const formatted = historyMessages.map((m) => ({
@@ -240,6 +279,26 @@ const ChatCompent: React.FC<ChatComponentProps> = ({
           }
         }
       );
+
+      connection
+        .invoke(
+          "JoinRoom",
+          selectedRoom.id,
+          selectedRoom.name,
+          userInfo?.id,
+          userInfo?.name,
+          announceJoin
+        )
+        .then(() => {
+          if (announceJoin) {
+            onJoinMessageSent?.(selectedRoom.id);
+          }
+        })
+        .catch((error: unknown) => {
+          notificationApi.error({
+            message: getErrorMessage(error, "Unable to join chat room."),
+          });
+        });
     }
   };
 
@@ -255,7 +314,7 @@ const ChatCompent: React.FC<ChatComponentProps> = ({
       connection.off("LoadHistory");
       connection.off("MessageDeleted");
     };
-  }, [selectedRoom?.id, connection]);
+  }, [selectedRoom?.id, connection, announceJoin, onJoinMessageSent]);
 
   const sendMessage = async () => {
     if (
@@ -264,10 +323,18 @@ const ChatCompent: React.FC<ChatComponentProps> = ({
       !userInfo?.id ||
       !userInfo?.name
     ) {
-      console.error("Missing required data for sending message");
+      notificationApi.error({
+        message: "Unable to send message. Required chat information is missing.",
+      });
       return;
     }
-    if (messages.trim() && connection) {
+    if (!messages.trim()) return;
+    if (!connection || connection.state !== "Connected") {
+      notificationApi.error({ message: "Chat is not connected. Please retry." });
+      return;
+    }
+
+    try {
       await connection.invoke(
         "SendMessage",
         selectedRoom?.id,
@@ -276,8 +343,11 @@ const ChatCompent: React.FC<ChatComponentProps> = ({
         userInfo?.name,
         messages
       );
-
       setMessages("");
+    } catch (error) {
+      notificationApi.error({
+        message: getErrorMessage(error, "Message could not be sent."),
+      });
     }
   };
   // const allMessages = [
@@ -311,7 +381,8 @@ const ChatCompent: React.FC<ChatComponentProps> = ({
 
   return (
     <div className="chat-messages" style={{ width: "100%" }}>
-      {contextHolder}
+      {modalContextHolder}
+      {notificationContextHolder}
       {chat?.map((msg: any, index: any) => {
         const prevMsg = chat[index - 1];
         const currentDate = dayjs(msg?.createdAt).format("MMMM DD, YYYY");

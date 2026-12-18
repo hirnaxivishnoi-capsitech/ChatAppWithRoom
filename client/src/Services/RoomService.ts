@@ -160,10 +160,6 @@ export const useJoinRoom = (userId: any) => {
         queryKey: ["useGetAvaliableRooms", userId],
       });
     },
-    onError: (error: any) => {
-      console.error("Failed in joining room", error);
-      alert("Failed in joining room. Please try again.");
-    },
   });
 };
 
@@ -176,9 +172,6 @@ export const useDeleteRoom = (userId: string) => {
       queryClient.invalidateQueries({
         queryKey: ["useGetAvaliableRooms", userId],
       });
-    },
-    onError: (error: any) => {
-      console.error("Failed in joining room", error);
     },
   });
 };

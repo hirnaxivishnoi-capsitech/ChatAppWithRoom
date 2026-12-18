@@ -109,12 +109,20 @@ const UserSettings: React.FC<UserSettingsProps> = ({ connection, onOpen }) => {
     }).then((data: any) => {
       if (data?.status === false) {
         api.error({
-          message: `${room?.name} ${data?.message}`,
+          message: `${room?.name} ${data?.message || "could not be deleted."}`,
         });
       } else {
-        api.success({ message: `"${room?.name}" ${data?.message} ` });
+        api.success({
+          message: `"${room?.name}" ${data?.message || "deleted successfully."}`,
+        });
         handleCancel();
       }
+    }).catch((error: any) => {
+      api.error({
+        message:
+          error?.response?.data?.message ||
+          `Failed to delete "${room?.name}". Please try again.`,
+      });
     });
   };
 
@@ -232,7 +240,7 @@ const UserSettings: React.FC<UserSettingsProps> = ({ connection, onOpen }) => {
           <Row gutter={[24, 24]}>
             {YourRooms && YourRooms.length > 0 ? (
               <>
-                {YourRooms?.map((room: any) => (
+                {YourRooms?.filter((room: any) => !room?.isDeleted)?.map((room: any) => (
                   <Col xs={24} sm={12} md={12} key={room?.id}>
                     <Card
                       // key={room?.id}

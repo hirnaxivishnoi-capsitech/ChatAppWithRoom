@@ -12,11 +12,5 @@ export const usechangePassword = () => {
 
   return useMutation({
     mutationFn : (payload:IChangePassword) => changePassword(endpoints.users.changePassword,payload),
-    onSuccess: (data: any) => {
-        console.log("Change password",data)
-    },
-    onError: (error: any) => {
-      console.error("Changing Password failed:", error);
-    },
   });
 };
